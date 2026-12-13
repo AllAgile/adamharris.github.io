@@ -9,12 +9,12 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 NAMES = [
-    "staircase-1", "staircase-2", "staircase-3",
+    "hallway-staircase-1", "hallway-staircase-2", "hallway-staircase-3",
+    "panelled-stairs-before", "panelled-stairs-after",
+    "shopfront-before", "shopfront-after",
     "exterior-render-1", "exterior-render-2", "exterior-render-3",
-    "exterior-hillside-1", "exterior-hillside-2", "exterior-hillside-3",
     "blue-living-room-1", "blue-living-room-2",
     "salon-1", "treatment-room-1",
-    "kitchen-1", "cloakroom-1",
 ]
 SIZES = {"g1x": 400, "g2x": 800}
 SRC = Path("assets")
