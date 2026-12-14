@@ -1,4 +1,4 @@
-"""Make the gallery sizes in assets/opt from the originals in assets/.
+"""Make the gallery and hero sizes in assets/opt from the originals in assets/.
 
 Each name gets a 1x (400px wide) and 2x (800px wide, or the original width
 if smaller) copy, as both WebP and JPEG. Run from the repo root:
@@ -15,7 +15,14 @@ NAMES = [
     "exterior-render-1", "exterior-render-2", "exterior-render-3",
     "blue-living-room-1", "blue-living-room-2",
     "salon-1", "treatment-room-1",
+    "new-build-bedroom", "new-build-kitchen", "new-build-landing",
+    "kitchen-extension-1", "kitchen-extension-2",
+    "modern-hallway-1", "feature-wall-1",
 ]
+# Landscape hero slides: -hm (960 wide) and -hd (1920 wide, or the original
+# width if smaller).
+HERO = ["blue-living-room-1", "hallway-staircase-3", "blue-living-room-2"]
+HERO_SIZES = {"hm": 960, "hd": 1920}
 SIZES = {"g1x": 400, "g2x": 800}
 SRC = Path("assets")
 OUT = SRC / "opt"
@@ -28,4 +35,14 @@ for name in NAMES:
         small = im.resize((w, h), Image.LANCZOS)
         small.save(OUT / f"{name}-{suffix}.jpg", quality=78, optimize=True, progressive=True)
         small.save(OUT / f"{name}-{suffix}.webp", quality=75, method=6)
+        print(name, suffix, w, h)
+
+for name in HERO:
+    im = ImageOps.exif_transpose(Image.open(SRC / f"{name}.jpg")).convert("RGB")
+    for suffix, width in HERO_SIZES.items():
+        w = min(width, im.width)
+        h = round(im.height * w / im.width)
+        small = im.resize((w, h), Image.LANCZOS)
+        small.save(OUT / f"{name}-{suffix}.jpg", quality=80, optimize=True, progressive=True)
+        small.save(OUT / f"{name}-{suffix}.webp", quality=78, method=6)
         print(name, suffix, w, h)
