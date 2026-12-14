@@ -21,7 +21,7 @@ NAMES = [
 ]
 # Landscape hero slides: -hm (960 wide) and -hd (1920 wide, or the original
 # width if smaller).
-HERO = ["blue-living-room-1", "hallway-staircase-3", "blue-living-room-2"]
+HERO = ["farmhouse-exterior-1", "dormer-bungalow-1", "new-build-kitchen"]
 HERO_SIZES = {"hm": 960, "hd": 1920}
 SIZES = {"g1x": 400, "g2x": 800}
 SRC = Path("assets")
@@ -43,6 +43,14 @@ for name in HERO:
         w = min(width, im.width)
         h = round(im.height * w / im.width)
         small = im.resize((w, h), Image.LANCZOS)
-        small.save(OUT / f"{name}-{suffix}.jpg", quality=80, optimize=True, progressive=True)
-        small.save(OUT / f"{name}-{suffix}.webp", quality=78, method=6)
+        # Leafy exteriors are heavy, so step quality down until each file is
+        # under 200KB (the cards ask for under 250KB).
+        for q in (80, 76, 72, 68, 64):
+            small.save(OUT / f"{name}-{suffix}.jpg", quality=q, optimize=True, progressive=True)
+            if (OUT / f"{name}-{suffix}.jpg").stat().st_size < 200_000:
+                break
+        for q in (78, 74, 70, 66, 62):
+            small.save(OUT / f"{name}-{suffix}.webp", quality=q, method=6)
+            if (OUT / f"{name}-{suffix}.webp").stat().st_size < 160_000:
+                break
         print(name, suffix, w, h)
